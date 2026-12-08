@@ -1,0 +1,51 @@
+Ticker,Sentiment,Alpha,Formula,Test_Pearson_IC
+AAPL,Baseline_VADER,alpha_1,((Close - Open)/Open) + 0.1*AAPL_polarity,0.0087
+AAPL,Baseline_VADER,alpha_2,(SMA_20 - Close) + 0.05*AAPL_polarity,0.0315
+AAPL,Baseline_VADER,alpha_3,(1 if RSI_14 > 70 else -1 if RSI_14 < 30 else 0) + 0.02*AAPL_polarity,-0.0383
+AAPL,Baseline_VADER,alpha_4,((BB_Upper - BB_Lower)/Close) + 0.05*AAPL_polarity,0.0711
+AAPL,Baseline_VADER,alpha_5,((MACD - MACD_Signal) * (1 if Volume > 100000000 else 0)) + 0.1*AAPL_polarity,-0.0375
+AAPL,ABSA_VADER,alpha_1,((Close - Open)/Open) + 0.1*AAPL_polarity,0.0241
+AAPL,ABSA_VADER,alpha_2,(SMA_20 - Close) + 0.05*AAPL_polarity,0.0315
+AAPL,ABSA_VADER,alpha_3,(1 if RSI_14 > 70 else -1 if RSI_14 < 30 else 0) + 0.02*AAPL_polarity,-0.0383
+AAPL,ABSA_VADER,alpha_4,((BB_Upper - BB_Lower)/Close) + 0.05*AAPL_polarity,0.072
+AAPL,ABSA_VADER,alpha_5,((MACD - MACD_Signal) * (1 if Volume > 100000000 else 0)) + 0.1*AAPL_polarity,-0.0371
+HSBC,Baseline_VADER,alpha_1,(Momentum_3 + Momentum_10) + 0.4 * HSBC_polarity,0.0221
+HSBC,Baseline_VADER,alpha_2,SMA_5 - SMA_20 + 0.3 * HSBC_polarity,0.0012
+HSBC,Baseline_VADER,alpha_3,(1 if RSI_14 > 70 else -1) + 0.5 * HSBC_polarity,-0.0038
+HSBC,Baseline_VADER,alpha_4,(BB_Upper - BB_Lower) / Close + 0.2 * HSBC_polarity,-0.0289
+HSBC,Baseline_VADER,alpha_5,((MACD - MACD_Signal) * 0.3) + 0.3 * HSBC_polarity,-0.0468
+HSBC,ABSA_VADER,alpha_1,(Momentum_3 + Momentum_10) + 0.4 * HSBC_polarity,0.0255
+HSBC,ABSA_VADER,alpha_2,SMA_5 - SMA_20 + 0.3 * HSBC_polarity,0.0064
+HSBC,ABSA_VADER,alpha_3,(1 if RSI_14 > 70 else -1) + 0.5 * HSBC_polarity,0.0053
+HSBC,ABSA_VADER,alpha_4,(BB_Upper - BB_Lower) / Close + 0.2 * HSBC_polarity,-0.0033
+HSBC,ABSA_VADER,alpha_5,((MACD - MACD_Signal) * 0.3) + 0.3 * HSBC_polarity,-0.0392
+PEP,Baseline_VADER,alpha_1,(Momentum_10 - Momentum_3) + 0.15 * PEP_polarity,0.0035
+PEP,Baseline_VADER,alpha_2,(SMA_5 - Close) + 0.05 * PEP_polarity,0.0865
+PEP,Baseline_VADER,alpha_3,(-1 if RSI_14 > 70 else 1 if RSI_14 < 30 else 0) + 0.2 * PEP_polarity,0.0347
+PEP,Baseline_VADER,alpha_4,(High - Low) / Close + 0.05 * PEP_polarity,-0.0428
+PEP,Baseline_VADER,alpha_5,((OBV / Volume) if PEP_polarity > 0 else -(OBV / Volume)) + 0.1 * PEP_polarity,-0.0437
+PEP,ABSA_VADER,alpha_1,(Momentum_10 - Momentum_3) + 0.15 * PEP_polarity,0.0036
+PEP,ABSA_VADER,alpha_2,(SMA_5 - Close) + 0.05 * PEP_polarity,0.0865
+PEP,ABSA_VADER,alpha_3,(-1 if RSI_14 > 70 else 1 if RSI_14 < 30 else 0) + 0.2 * PEP_polarity,0.0353
+PEP,ABSA_VADER,alpha_4,(High - Low) / Close + 0.05 * PEP_polarity,-0.0741
+PEP,ABSA_VADER,alpha_5,((OBV / Volume) if PEP_polarity > 0 else -(OBV / Volume)) + 0.1 * PEP_polarity,-0.0626
+TM,Baseline_VADER,alpha_1,(Close - EMA_10) / EMA_10 + 0.3 * TM_polarity,-0.005
+TM,Baseline_VADER,alpha_2,(SMA_5 - Close) + 0.2 * TM_polarity,-0.051
+TM,Baseline_VADER,alpha_3,(-1 if RSI_14 > 70 else (1 if RSI_14 < 30 else 0)) + 0.1 * TM_polarity,0.0003
+TM,Baseline_VADER,alpha_4,(BB_Upper - BB_Lower) / SMA_20 + 0.15 * TM_polarity,-0.0172
+TM,Baseline_VADER,alpha_5,((Close - Open)/Open) + 0.5 * TM_polarity * Momentum_10,0.026
+TM,ABSA_VADER,alpha_1,(Close - EMA_10) / EMA_10 + 0.3 * TM_polarity,-0.0012
+TM,ABSA_VADER,alpha_2,(SMA_5 - Close) + 0.2 * TM_polarity,-0.0508
+TM,ABSA_VADER,alpha_3,(-1 if RSI_14 > 70 else (1 if RSI_14 < 30 else 0)) + 0.1 * TM_polarity,0.0006
+TM,ABSA_VADER,alpha_4,(BB_Upper - BB_Lower) / SMA_20 + 0.15 * TM_polarity,-0.0198
+TM,ABSA_VADER,alpha_5,((Close - Open)/Open) + 0.5 * TM_polarity * Momentum_10,0.0194
+TCEHY,Baseline_VADER,alpha_1,(Momentum_3 / Close) + 0.25 * TCEHY_polarity,-0.0515
+TCEHY,Baseline_VADER,alpha_2,(SMA_20 - SMA_5) + 0.2 * TCEHY_polarity,0.0127
+TCEHY,Baseline_VADER,alpha_3,(70 - RSI_14) + 0.3 * TCEHY_polarity,0.0086
+TCEHY,Baseline_VADER,alpha_4,((BB_Upper - BB_Lower) / Close) + 0.15 * TCEHY_polarity,0.0676
+TCEHY,Baseline_VADER,alpha_5,MACD - MACD_Signal + 0.1 * TCEHY_polarity,-0.0359
+TCEHY,ABSA_VADER,alpha_1,(Momentum_3 / Close) + 0.25 * TCEHY_polarity,-0.0827
+TCEHY,ABSA_VADER,alpha_2,(SMA_20 - SMA_5) + 0.2 * TCEHY_polarity,0.0134
+TCEHY,ABSA_VADER,alpha_3,(70 - RSI_14) + 0.3 * TCEHY_polarity,0.0087
+TCEHY,ABSA_VADER,alpha_4,((BB_Upper - BB_Lower) / Close) + 0.15 * TCEHY_polarity,0.0963
+TCEHY,ABSA_VADER,alpha_5,MACD - MACD_Signal + 0.1 * TCEHY_polarity,-0.0345

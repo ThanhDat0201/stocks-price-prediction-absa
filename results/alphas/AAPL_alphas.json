@@ -1,0 +1,32 @@
+{
+  "ticker": "AAPL",
+  "arm": "ABSA_VADER",
+  "model": "openai/gpt-oss-20b",
+  "alphas": [
+    {
+      "name": "alpha_1",
+      "formula": "((Close - Open)/Open) + 0.1*AAPL_polarity",
+      "rationale": "Captures short‑term momentum by comparing today's close to open and adds a sentiment boost."
+    },
+    {
+      "name": "alpha_2",
+      "formula": "(SMA_20 - Close) + 0.05*AAPL_polarity",
+      "rationale": "Mean‑reversion signal: price below long‑term average suggests a rebound, adjusted by news sentiment."
+    },
+    {
+      "name": "alpha_3",
+      "formula": "(1 if RSI_14 > 70 else -1 if RSI_14 < 30 else 0) + 0.02*AAPL_polarity",
+      "rationale": "Overbought/oversold detection using RSI with a small sentiment adjustment to tilt the signal."
+    },
+    {
+      "name": "alpha_4",
+      "formula": "((BB_Upper - BB_Lower)/Close) + 0.05*AAPL_polarity",
+      "rationale": "Volatility metric derived from Bollinger Bands width, with sentiment providing a scaling tweak."
+    },
+    {
+      "name": "alpha_5",
+      "formula": "((MACD - MACD_Signal) * (1 if Volume > 100000000 else 0)) + 0.1*AAPL_polarity",
+      "rationale": "Combines MACD trend strength with high trading volume, amplified by sentiment to capture momentum under strong participation."
+    }
+  ]
+}

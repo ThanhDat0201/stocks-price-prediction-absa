@@ -1,0 +1,32 @@
+{
+  "ticker": "PEP",
+  "arm": "ABSA_VADER",
+  "model": "openai/gpt-oss-20b",
+  "alphas": [
+    {
+      "name": "alpha_1",
+      "formula": "(Momentum_10 - Momentum_3) + 0.15 * PEP_polarity",
+      "rationale": "Captures short‑term momentum by taking the difference between longer and shorter momentum indicators, then nudges the signal with positive sentiment. The additive polarity term allows sentiment to shift the momentum signal up or down without dominating it."
+    },
+    {
+      "name": "alpha_2",
+      "formula": "(SMA_5 - Close) + 0.05 * PEP_polarity",
+      "rationale": "Mean‑reversion signal: the deviation of the current close from the 5‑day SMA indicates how far the price is from its recent average. Adding sentiment bias ensures that bullish news moves the signal upward and bearish news downward."
+    },
+    {
+      "name": "alpha_3",
+      "formula": "(-1 if RSI_14 > 70 else 1 if RSI_14 < 30 else 0) + 0.2 * PEP_polarity",
+      "rationale": "Oversold/overbought detection using RSI: if RSI is above 70, the market is overbought (negative signal); if below 30, oversold (positive). Sentiment is added to strengthen the directional bias."
+    },
+    {
+      "name": "alpha_4",
+      "formula": "(High - Low) / Close + 0.05 * PEP_polarity",
+      "rationale": "Volatility indicator: the daily range relative to price shows market activity. The additive sentiment term nudges the volatility signal when news is positive or negative."
+    },
+    {
+      "name": "alpha_5",
+      "formula": "((OBV / Volume) if PEP_polarity > 0 else -(OBV / Volume)) + 0.1 * PEP_polarity",
+      "rationale": "Sentiment interaction with on‑balance‑volume: when sentiment is positive, the normalized OBV contributes positively; when sentiment is negative, it contributes negatively, creating a sentiment‑weighted volume trend signal."
+    }
+  ]
+}

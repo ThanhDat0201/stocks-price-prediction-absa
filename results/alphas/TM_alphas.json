@@ -1,0 +1,32 @@
+{
+  "ticker": "TM",
+  "arm": "ABSA_VADER",
+  "model": "openai/gpt-oss-20b",
+  "alphas": [
+    {
+      "name": "alpha_1",
+      "formula": "(Close - EMA_10) / EMA_10 + 0.3 * TM_polarity",
+      "rationale": "Captures short‑term momentum by comparing the current close to the 10‑period EMA; adds a positive sentiment boost when news is bullish."
+    },
+    {
+      "name": "alpha_2",
+      "formula": "(SMA_5 - Close) + 0.2 * TM_polarity",
+      "rationale": "Encodes mean‑reversion: if price is above the 5‑day SMA it will tend to pull back; sentiment nudges the signal upward on positive news."
+    },
+    {
+      "name": "alpha_3",
+      "formula": "(-1 if RSI_14 > 70 else (1 if RSI_14 < 30 else 0)) + 0.1 * TM_polarity",
+      "rationale": "Detects overbought/oversold regimes via RSI, assigning negative/positive momentum respectively, with a small sentiment adjustment."
+    },
+    {
+      "name": "alpha_4",
+      "formula": "(BB_Upper - BB_Lower) / SMA_20 + 0.15 * TM_polarity",
+      "rationale": "Measures volatility as the width of Bollinger Bands relative to price; adds sentiment to flag potentially significant volatility events."
+    },
+    {
+      "name": "alpha_5",
+      "formula": "((Close - Open)/Open) + 0.5 * TM_polarity * Momentum_10",
+      "rationale": "Combines daily return with a momentum term scaled by sentiment, capturing how bullish news amplifies short‑term trend strength."
+    }
+  ]
+}

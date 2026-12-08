@@ -1,0 +1,32 @@
+{
+  "ticker": "TCEHY",
+  "arm": "ABSA_VADER",
+  "model": "openai/gpt-oss-20b",
+  "alphas": [
+    {
+      "name": "alpha_1",
+      "formula": "(Momentum_3 / Close) + 0.25 * TCEHY_polarity",
+      "rationale": "Captures short‑term momentum by normalising the 3‑day momentum to current price and nudges the signal upward when sentiment is positive."
+    },
+    {
+      "name": "alpha_2",
+      "formula": "(SMA_20 - SMA_5) + 0.2 * TCEHY_polarity",
+      "rationale": "Mean‑reversion cue: when the short‑term SMA lags the long‑term SMA the price tends to rebound; sentiment adds a bias toward stronger reversal."
+    },
+    {
+      "name": "alpha_3",
+      "formula": "(70 - RSI_14) + 0.3 * TCEHY_polarity",
+      "rationale": "Highlights oversold conditions (RSI < 70) and boosts the signal when market sentiment is favorable."
+    },
+    {
+      "name": "alpha_4",
+      "formula": "((BB_Upper - BB_Lower) / Close) + 0.15 * TCEHY_polarity",
+      "rationale": "Uses Bollinger Band width as a volatility proxy, normalised to price, and adjusts for positive sentiment."
+    },
+    {
+      "name": "alpha_5",
+      "formula": "MACD - MACD_Signal + 0.1 * TCEHY_polarity",
+      "rationale": "Detects MACD cross‑over strength while adding a small sentiment offset to capture sentiment‑driven momentum."
+    }
+  ]
+}

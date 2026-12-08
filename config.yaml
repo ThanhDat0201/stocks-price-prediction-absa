@@ -1,0 +1,56 @@
+# Experiment configuration for ABSA-LLM Stock Price Prediction
+project:
+  name: "ABSA-LLM: Aspect-Based Sentiment Analysis with LLM-Generated Formulaic Alphas and Transformer"
+  author: "Dang Dinh Thanh Dat (22677551)"
+  supervisor: "PhD. Ho Dac Quan"
+  institution: "Industrial University of Ho Chi Minh City (IUH)"
+
+data:
+  tickers: ["AAPL", "HSBC", "PEP", "TM", "TCEHY"]
+  start_date: "2016-05-01"
+  end_date: "2024-05-08"
+  train_ratio: 0.70
+  sliding_window: 5
+  seed: 42
+
+absa_vader:
+  weights:
+    financial: 0.40
+    product: 0.35
+    legal: 0.15
+    operations: 0.10
+  fallback_label: "general"
+
+llm:
+  provider: "groq"
+  model: "openai/gpt-oss-20b"
+  alphas_per_ticker: 5
+
+models:
+  transformer:
+    d_model: 64
+    nhead: 4
+    num_encoder_layers: 2
+    num_decoder_layers: 1
+    dim_feedforward: 128
+    activation: "gelu"
+    lr: 0.001
+    epochs: 12
+    batch_size: 64
+  lstm:
+    hidden_size: 64
+    num_layers: 2
+    dropout: 0.1
+    lr: 0.001
+    epochs: 12
+  svr:
+    kernel: "rbf"
+    C: 1.0
+    epsilon: 0.01
+  random_forest:
+    n_estimators: 200
+    max_depth: 10
+  xgboost:
+    n_estimators: 200
+    max_depth: 5
+    learning_rate: 0.05

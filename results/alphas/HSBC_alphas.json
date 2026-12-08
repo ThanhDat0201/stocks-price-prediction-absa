@@ -1,0 +1,32 @@
+{
+  "ticker": "HSBC",
+  "arm": "ABSA_VADER",
+  "model": "openai/gpt-oss-20b",
+  "alphas": [
+    {
+      "name": "alpha_1",
+      "formula": "(Momentum_3 + Momentum_10) + 0.4 * HSBC_polarity",
+      "rationale": "Captures short‑ and medium‑term momentum by summing 3‑period and 10‑period momentum; sentiment is added to amplify the signal on news days."
+    },
+    {
+      "name": "alpha_2",
+      "formula": "SMA_5 - SMA_20 + 0.3 * HSBC_polarity",
+      "rationale": "Measures mean‑reversion tendency by comparing short‑term and long‑term moving averages; sentiment bias is added to reflect news impact."
+    },
+    {
+      "name": "alpha_3",
+      "formula": "(1 if RSI_14 > 70 else -1) + 0.5 * HSBC_polarity",
+      "rationale": "Flags overbought (1) vs oversold (-1) states using RSI; sentiment adds a directional boost when news is positive or negative."
+    },
+    {
+      "name": "alpha_4",
+      "formula": "(BB_Upper - BB_Lower) / Close + 0.2 * HSBC_polarity",
+      "rationale": "Estimates daily volatility from Bollinger Band width relative to price; sentiment provides a constant adjustment on news days."
+    },
+    {
+      "name": "alpha_5",
+      "formula": "((MACD - MACD_Signal) * 0.3) + 0.3 * HSBC_polarity",
+      "rationale": "Combines MACD momentum (difference between MACD and its signal) with a fixed sentiment offset to capture sentiment‑driven shifts in trend."
+    }
+  ]
+}
